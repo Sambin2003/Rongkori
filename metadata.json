@@ -2,5 +2,7 @@
   "name": "RONGKORI",
   "description": "RONGKORI — Color Your Imagination. Complete PHP 8.2 & MySQL e-commerce platform for Bangladeshi physical coloring books.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
