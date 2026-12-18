@@ -1,0 +1,28 @@
+# ============================================================================
+# RONGKORI Root .htaccess (Fallback protection if uploaded inside public_html)
+# Preferred production setup: point domain document root directly to /public
+# ============================================================================
+
+Options -Indexes
+
+# Block sensitive hidden & configuration files everywhere
+<FilesMatch "^\.env|\.sql$|\.log$|\.md$|\.json$|composer\.(json|lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to private application directories
+    RewriteRule ^(app|config|database|resources|routes|storage)/ - [F,L,NC]
+
+    # Forward public requests to public/ if domain root points to project root
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
